@@ -28,7 +28,27 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/rootdir/etc/fstab.s5e8835:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.s5e8835 \
     $(COMMON_PATH)/rootdir/etc/fstab.s5e8835:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.s5e8835 \
-    $(COMMON_PATH)/rootdir/etc/ueventd.s5e8835.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+    $(COMMON_PATH)/rootdir/etc/ueventd.s5e8835.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    $(COMMON_PATH)/rootdir/etc/init.s5e8835.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.s5e8835.rc \
+    $(COMMON_PATH)/rootdir/etc/init.s5e8835.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.s5e8835.usb.rc \
+    $(COMMON_PATH)/rootdir/etc/init.baseband.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.baseband.rc \
+    $(COMMON_PATH)/rootdir/etc/init.vendor.rilcommon.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.vendor.rilcommon.rc \
+    $(COMMON_PATH)/rootdir/etc/vendor.samsung.rild.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.samsung.rild.rc \
+    $(COMMON_PATH)/rootdir/etc/init.gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gps.rc \
+    $(COMMON_PATH)/rootdir/etc/init.sensorhub.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sensorhub.rc \
+    $(COMMON_PATH)/rootdir/etc/wifi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wifi.rc \
+    $(COMMON_PATH)/rootdir/etc/wifi_slsi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wifi_slsi.rc
+
+# Sensors, Linker, Power & Task Profiles
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
+    $(COMMON_PATH)/configs/linker/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt \
+    $(COMMON_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
+    $(COMMON_PATH)/configs/processgroup/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
+# VINTF manifest fragments
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*.xml,$(COMMON_PATH)/configs/vintf/manifest,$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest)
 
 # Audio configs
 PRODUCT_COPY_FILES += \
@@ -127,6 +147,17 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+
+# Vendor shims (Android 13 / VNDK 33 s5e8835 blobs -> LineageOS 24.0 / Android 17)
+PRODUCT_PACKAGES += \
+    libcamera_shim.samsung \
+    libcrypto_shim.s5e8835 \
+    libepicoperator \
+    liboemcrypto \
+    libsensorndkbridge_shim.samsung \
+    libuniapi \
+    libutils-v32 \
+    vendor.samsung.hardware.thermal@1.0
 
 # Optional PhhIms inclusion (enable once packages/apps/PhhIms is synced into the ROM source)
 ifeq ($(WITH_PHH_IMS),true)

@@ -23,6 +23,7 @@ vendor/lib64/hw/android.hardware.bluetooth@1.0-impl.so
 vendor/lib64/libbt-vendor.so
 
 # Graphics / Display / Mali-G68 MP5
+vendor/lib64/libOpenCL.so
 vendor/bin/hw/android.hardware.graphics.allocator@4.0-service
 vendor/bin/hw/android.hardware.graphics.composer@2.4-service
 vendor/bin/hw/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0-service
@@ -100,6 +101,8 @@ vendor/lib64/libwifi-hal.so
 vendor/bin/hw/android.hardware.neuralnetworks-service-enn
 vendor/bin/hw/vendor.samsung.hardware.snap-service
 vendor/bin/hw/vendor.samsung_slsi.hardware.enn@1.0-service
+vendor/lib64/libenn_public_api_cpp.so
+vendor/lib64/libenn_user.samsung_slsi.so
 vendor/lib64/libsnap_compute.so
 vendor/lib64/libsnap_compute_wrapper.so
 vendor/lib64/libsnap_vndk.so
