@@ -148,6 +148,14 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
+# Common RRO overlays
+PRODUCT_PACKAGES += \
+    FrameworkResOverlayCommon \
+    Launcher3QuickstepOverlayCommon \
+    LineageSDKOverlayCommon \
+    SystemUIOverlayCommon \
+    WiFiOverlayCommon
+
 # Vendor shims (Android 13 / VNDK 33 s5e8835 blobs -> LineageOS 24.0 / Android 17)
 PRODUCT_PACKAGES += \
     libcamera_shim.samsung \
