@@ -13,6 +13,11 @@ vendor/lib64/libalsautils_sec.so
 vendor/lib64/libaudio-ril.so
 vendor/lib64/libaudioparamupdate.so
 vendor/lib64/libaudioproxy2.so
+vendor/lib64/libsecaudiocoreutils.so
+vendor/lib64/libsecaudioinfo.so
+vendor/lib64/soundfx/libaudioeffectoffload.so
+vendor/lib64/soundfx/libaudiosaplus_sec.so
+vendor/lib64/vendor.samsung.hardware.audio@1.0.so
 vendor/firmware/AP_AUDIO_SLSI.bin
 vendor/firmware/APDV_AUDIO_SLSI.bin
 vendor/firmware/APBargeIn_AUDIO_SLSI.bin
@@ -83,6 +88,13 @@ vendor/bin/secril_config_svc
 vendor/lib64/libril_sem.so
 vendor/lib64/librilutils.so
 vendor/lib64/libsec-ril.so
+vendor/lib64/libsecril-client.so
+vendor/lib64/vendor.samsung.hardware.radio-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so
 
 # GNSS / GPS
 vendor/bin/hw/gps.sh

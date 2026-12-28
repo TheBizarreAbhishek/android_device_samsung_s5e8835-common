@@ -116,7 +116,21 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.3-service.coral
 
-# Telephony / VoLTE / IMS (open-source PhhIms + Exynos audio-mode scaffolding)
+# RIL
+PRODUCT_PACKAGES += \
+    sehradiomanager \
+    secril_config_svc \
+    cbd
+
+$(call soong_config_set,cbd,protocol,sipc)
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/ril/sehradiomanager.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sehradiomanager.conf
+
+# IMS / VoLTE (official LineageOS 24.0 generic-ims: ImsStack + Iwlan + CarrierSettings + ImsMedia)
+$(call inherit-product-if-exists, hardware/lineage/generic-ims/ims.mk)
+
+# Telephony / VoLTE / IMS permissions (also compatible with PhhIms fallback)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
