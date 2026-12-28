@@ -1,0 +1,4 @@
+# Common s5e8835 vendor file_contexts (expand during bringup)
+/dev/block/platform/13500000\.ufs/by-name/efs        u:object_r:efs_block_device:s0
+/dev/block/platform/13500000\.ufs/by-name/cpefs      u:object_r:efs_block_device:s0
+/dev/block/platform/13500000\.ufs/by-name/metadata   u:object_r:metadata_block_device:s0

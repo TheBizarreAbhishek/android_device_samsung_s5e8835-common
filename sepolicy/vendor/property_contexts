@@ -1,0 +1,3 @@
+# Common s5e8835 vendor property_contexts (expand during bringup)
+ro.vendor.nfc.              u:object_r:vendor_nfc_prop:s0
+ro.vendor.wifi.             u:object_r:vendor_wifi_prop:s0

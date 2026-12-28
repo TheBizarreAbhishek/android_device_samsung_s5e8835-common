@@ -1,0 +1,35 @@
+# Common proprietary blobs for Samsung Exynos 1380 (s5e8835)
+# Populate using extract-files.py from stock SM-M356B firmware (M356BXXSAEZK3 or matching base).
+
+# Audio
+vendor/lib64/hw/audio.primary.s5e8835.so
+vendor/lib64/hw/audio.sec_primary.default.so
+vendor/lib64/hw/libsecaudiohal_aidl.so
+
+# Bluetooth
+vendor/lib64/hw/android.hardware.bluetooth@1.1-impl.so
+
+# Graphics / Mali-G68 MP5
+vendor/lib64/hw/hwcomposer.s5e8835.so
+vendor/lib64/egl/libGLES_mali.so
+
+# RIL / Modem (required for DSDS & IMS/VoLTE base)
+vendor/bin/hw/rild
+vendor/lib64/libsec-ril.so
+
+# GNSS
+vendor/bin/hw/gpsd
+vendor/bin/hw/gps.sh
+
+# Wi-Fi (SCSC)
+vendor/bin/hw/macloader
+vendor/bin/hw/mfgloader
+
+# Media / Codec2
+vendor/bin/hw/samsung.hardware.media.c2@1.2-service
+vendor/bin/hw/samsung.software.media.c2@1.0-service
+
+# Security / DRM / Keymint
+vendor/bin/hw/android.hardware.security.keymint-service
+vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+vendor/bin/hw/android.hardware.drm-service.widevine

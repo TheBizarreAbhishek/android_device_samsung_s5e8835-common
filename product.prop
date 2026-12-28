@@ -1,0 +1,7 @@
+#
+# Product properties for Samsung Exynos 1380 (s5e8835)
+#
+
+# Enable VoLTE/VoWiFi toggles in AOSP UI for IMS testing
+persist.radio.volte.dan_support=true
+ro.vendor.use_data_netmgrd=false

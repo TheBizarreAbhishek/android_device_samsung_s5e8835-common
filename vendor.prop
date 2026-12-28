@@ -1,0 +1,18 @@
+#
+# Vendor properties for Samsung Exynos 1380 (s5e8835)
+#
+
+# Keystore / Hardware
+ro.hardware.keystore=mdfpp
+ro.hardware.keystore_desede=true
+
+# Wi-Fi
+ro.vendor.wifi.sap.interface=swlan0
+
+# Telephony / Radio
+ro.radio.noril=no
+ro.telephony.default_cdma_sub=0
+ro.telephony.default_network=26
+
+# Audio
+ro.config.vc_call_vol_steps=8

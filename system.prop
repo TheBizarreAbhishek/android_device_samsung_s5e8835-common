@@ -1,0 +1,16 @@
+#
+# System properties for Samsung Exynos 1380 (s5e8835)
+#
+
+# Graphics / SurfaceFlinger
+ro.hardware.egl=mali
+ro.hardware.vulkan=mali
+debug.sf.latch_unsignaled=1
+debug.sf.enable_gl_backpressure=1
+
+# Open-source IMS / VoLTE overrides (for PhhIms + voLTE-exynos)
+persist.dbg.ims_volte_enable=1
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+persist.sys.phh.ims.floss=true
